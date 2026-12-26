@@ -85,6 +85,20 @@
   "steps":[{"card":"sapphire","why":"All three earn 1x here. Sapphire gives you flexible points and Visa acceptance. Pick Platinum if you might return it."}],
   "tip":"Check Amex Offers and Chase Offers first. A targeted offer beats 1x points."}
 ],
+"promos":[
+ {"id": "wmata", "card": "platinum", "name": "DC Metro", "deal": "$2 back on each tapped ride, up to 5 rides", "ends": "2026-12-31", "place": "transit", "where": "Washington, DC", "words": ["wmata", "dc metro", "metro rail", "washington"], "url": "https://offer.love/offers/wmata/spend-2-or-more-by-tapping-to-pay-earn-2-back-up-to-5-times-total-of-10/2026-12-30/"},
+ {"id": "marta", "card": "platinum", "name": "Atlanta MARTA", "deal": "$2 back on each tapped ride, up to 5 rides", "ends": "2026-12-31", "place": "transit", "where": "Atlanta", "words": ["marta", "atlanta"], "url": "https://www.nextcard.com/tools/card-linked-offers/merchants/itsmarta"},
+ {"id": "exxon", "card": "platinum", "name": "Exxon and Mobil", "deal": "10% back on fuel, up to $10", "ends": "2026-12-31", "place": "gas", "where": null, "words": ["exxon", "mobil"], "url": "https://awardwallet.com/news/amex-membership-rewards/amex-offers"},
+ {"id": "turo", "card": "platinum", "name": "Turo", "deal": "$30 back on $150 or more, car returned by Dec 31", "ends": "2026-12-31", "place": "rental", "where": null, "words": ["turo"], "url": "https://awardwallet.com/news/amex-membership-rewards/amex-offers"},
+ {"id": "adidas", "card": "platinum", "name": "adidas.com", "deal": "6 extra points per dollar, up to 5,000 points", "ends": "2026-12-31", "place": "everything", "where": null, "words": ["adidas"], "url": "https://frequentmiler.com/current-amex-offers/"},
+ {"id": "ihg", "card": "platinum", "name": "IHG hotels", "deal": "$50 back on $250 or more", "ends": "2026-12-31", "place": "hotels", "where": null, "words": ["ihg", "holiday inn", "kimpton", "intercontinental"], "url": "https://awardwallet.com/news/amex-membership-rewards/amex-offers"},
+ {"id": "chase-travel", "card": "sapphire", "name": "Chase Travel", "deal": "$100 back on one booking of $800 or more", "ends": "2026-12-31", "place": "hotels", "where": null, "words": ["chase travel"], "url": "https://thepointsguy.com/deals/points-and-miles-travel-deals"},
+ {"id": "spothero", "card": "platinum", "name": "SpotHero parking", "deal": "20% back, up to $10", "ends": "2027-01-16", "place": "transit", "where": null, "words": ["spothero", "parking"], "url": "https://awardwallet.com/news/amex-membership-rewards/amex-offers"},
+ {"id": "viator", "card": "platinum", "name": "Viator tours", "deal": "$45 back on $300 or more", "ends": "2027-01-16", "place": "everything", "where": null, "words": ["viator", "tour", "tours"], "url": "https://awardwallet.com/news/amex-membership-rewards/amex-offers"},
+ {"id": "hotelscom", "card": "platinum", "name": "Hotels.com/amex", "deal": "10% back on prepaid stays, up to $125", "ends": "2027-01-18", "place": "hotels", "where": null, "words": ["hotels com"], "url": "https://awardwallet.com/news/amex-membership-rewards/amex-offers"},
+ {"id": "caesars", "card": "platinum", "name": "Caesars resorts", "deal": "$40 back on $200 or more in Las Vegas, Reno, Tahoe or Atlantic City", "ends": "2027-02-28", "place": "hotels", "where": "Las Vegas, Reno, Tahoe, Atlantic City", "words": ["caesars", "las vegas", "vegas", "atlantic city", "reno", "tahoe"], "url": "https://awardwallet.com/news/amex-membership-rewards/amex-offers"},
+ {"id": "omni", "card": "platinum", "name": "Omni Hotels", "deal": "$100 back on $500 or more. Add it by Feb 1", "ends": "2027-03-01", "place": "hotels", "where": null, "words": ["omni"], "url": "https://awardwallet.com/news/amex-membership-rewards/amex-offers"}
+],
 "news":[
  {"date":"2026-12-30","kind":"Ends","card":"sapphire","text":"40% bonus when you move Chase points to Virgin Atlantic.","url":"https://frequentmiler.com/current-point-transfer-bonuses/"},
  {"date":"2026-12-31","kind":"Ends","card":"platinum","text":"30% bonus when you move Amex points to Hilton.","url":"https://frequentmiler.com/current-point-transfer-bonuses/"},
