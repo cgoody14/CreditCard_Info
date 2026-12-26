@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Which card</title>
+<meta name="claude:search" content="A credit card picker for three cards: Amex Platinum, Chase Sapphire Preferred and United Explorer. Tap a purchase or type a question to see which card to use and why, then track which credits are about to expire. White page with a large answer band that takes the color of the winning card. Also a card benefits tracker and points optimizer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101113);--ink:light-dark(#111316,#f1f2f4);--mute:light-dark(#5a6069,#a3a9b3);--line:light-dark(#dcdfe3,#2e3136);--soon:light-dark(#c2371a,#ff8e72)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1000px;margin:auto;padding-inline:max(5vw,16px)}
+header .in{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-block:20px 8px}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:0}
+h3{font-size:17px;margin:28px 0 6px}
+p{margin:0;text-wrap:pretty}
+a{color:inherit;text-underline-offset:3px}
+nav{display:flex;gap:20px}
+nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;color:var(--mute);font-weight:600;border-bottom:3px solid transparent}
+nav a[aria-current]{color:var(--ink);border-color:currentColor}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #3f7cf0;outline-offset:2px}
+#form{display:flex;gap:8px;margin-block:12px 14px}
+#q{flex:1;height:52px;padding:0 16px;border:2px solid var(--ink);border-radius:12px;background:var(--bg)}
+#q::placeholder{color:var(--mute)}
+.solid{min-height:44px;padding:0 20px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600}
+.solid:disabled{opacity:.5}
+#chips{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:20px}
+#chips button{min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:22px;background:none;font-weight:500}
+#chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#band{transition:background-color .25s;background:var(--c);color:var(--t)}
+.platinum{--c:#d3d6da;--t:#15171a}.sapphire{--c:#0f49b4;--t:#fff}.explorer{--c:#0a2440;--t:#fff}
+#band .in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px 44px;padding-block:36px;align-items:start}
+.plastic{position:relative;aspect-ratio:1.586;border-radius:14px;overflow:hidden;box-shadow:0 10px 24px #0005;color:var(--t);background:var(--c)}
+.plastic svg{position:absolute;inset:0;width:100%;height:100%}
+.plastic b{position:absolute;left:18px;bottom:14px;font-size:18px;line-height:1.2}
+#asked{opacity:.85}
+#pick{font-size:clamp(30px,5.4vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:700;margin:4px 0 10px}
+#why{font-size:18px;max-width:58ch;white-space:pre-wrap}
+#alts{list-style:none;margin:18px 0 0;padding:0;max-width:62ch}
+#alts li{padding:12px 0;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+#alts b{display:block}
+#tip{margin-top:14px;max-width:62ch;opacity:.9}
+#bars{margin-top:22px;max-width:520px}
+#bars p{font-size:14px;margin-bottom:6px}
+.bar{display:grid;grid-template-columns:132px 1fr 52px;gap:10px;align-items:center;font-size:14px;padding:3px 0}
+.bar i{display:block;height:12px;border-radius:0 3px 3px 0;background:currentColor;min-width:2px}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#src{margin-top:12px;font-size:14px}#src a{margin-right:14px}
+.sec{padding-block:40px 8px}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;justify-content:space-between}
+.mute{color:var(--mute)}.small{font-size:14px}
+.rows{list-style:none;margin:12px 0 0;padding:0}
+.rows li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-top:1px solid var(--line);align-items:center}
+.amt{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.soon{color:var(--soon);font-weight:600}
+.act{display:flex;gap:4px}
+.act button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:none;font-weight:600}
+.act .q{border-color:transparent;color:var(--mute);padding:0 8px}
+.act button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.done .amt,.done strong{text-decoration:line-through;color:var(--mute)}
+.link{min-height:44px;border:0;background:none;padding:0;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.news li{grid-template-columns:112px minmax(0,1fr)}
+.cardhead{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center;margin-top:44px}
+.cardhead .plastic{border-radius:8px;box-shadow:none}.cardhead .plastic b{display:none}
+.earn{display:grid;grid-template-columns:44px 1fr;gap:4px 8px;margin:0}.earn dt{font-weight:700}.earn dd{margin:0}
+.perks{margin:0;padding-left:20px}.perks li{padding:3px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px}
+footer{margin-top:40px;border-top:1px solid var(--line)}footer .in{padding-block:20px 36px}
+#msg{padding-top:8px}
+@media(max-width:680px){
+ #band .in{grid-template-columns:1fr;gap:20px;padding-block:24px}
+ #band .plastic{width:168px;border-radius:9px}#band .plastic b{font-size:13px;left:11px;bottom:8px}
+ .cols{grid-template-columns:1fr}
+ #chips{display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scrollbar-width:none}
+ .news li{align-items:start}
+ .rows li{grid-template-columns:64px minmax(0,1fr)}.rows .act{grid-column:2}
+ .news li{grid-template-columns:92px minmax(0,1fr)}
+ .bar{grid-template-columns:124px 1fr 48px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="in"><h1>Which card?</h1><nav aria-label="Views"><a href="#ask">Ask</a><a href="#benefits">Benefits</a></nav></div></header>
+<div class="in"><p id="msg" class="mute" role="status" hidden></p></div>
+<main id="v-ask">
+ <div class="in">
+  <form id="form"><input id="q" autocomplete="off" enterkeyhint="send" maxlength="500" aria-label="Ask which card to use" placeholder="Where are you spending?"><button class="solid" id="go">Ask</button></form>
+  <div id="chips" role="group" aria-label="Common purchases"></div>
+ </div>
+ <section id="band" class="sapphire" aria-live="polite"><div class="in">
+  <div class="plastic" id="face"></div>
+  <div><p id="asked"></p><p id="pick">Loading your cards</p><p id="why"></p><ul id="alts"></ul><p id="tip"></p><div id="bars"></div><p id="src"></p></div>
+ </div></section>
+ <div class="in">
+  <section class="sec"><div class="top"><h2>Use it or lose it</h2><p class="mute" id="left"></p></div><ul class="rows" id="soon"></ul><button class="link" id="more" hidden></button></section>
+  <section class="sec"><h2>Changes and offers</h2><ul class="rows news" id="news"></ul></section>
+ </div>
+</main>
+<main id="v-benefits" hidden><div class="in" id="cards"></div></main>
+<footer><div class="in small mute"><p id="foot"></p><p>Targeted Amex Offers and Chase Offers live behind your login, so check those apps before a big purchase.</p></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const n in a)n==='class'?e.className=a[n]:n.startsWith('on')?e.addEventListener(n.slice(2),a[n]):a[n]!=null&&a[n]!==false&&e.setAttribute(n,a[n]===true?'':a[n]);e.append(...k.filter(x=>x!=null&&x!==false));return e};
+const IDS=['platinum','sapphire','explorer'];
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+let cat=null,marks={},db=null,sample=null,history=[],showAll=false,busy=null,view=null,saving=Promise.resolve();
+
+// ---------- dates and credit periods ----------
+const now=()=>new Date();
+const day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const daysTo=d=>{const n=now();return Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)};
+const fmt=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',...(d.getFullYear()!==now().getFullYear()?{year:'numeric'}:{})});
+function period(c){
+  const n=now(),y=n.getFullYear(),m=n.getMonth();
+  if(c.every==='month')return{key:`${y}-m${m+1}`,end:new Date(y,m+1,0)};
+  if(c.every==='quarter'){const q=Math.floor(m/3);return{key:`${y}-q${q+1}`,end:new Date(y,q*3+3,0)}}
+  if(c.every==='half'){const h=m<6?0:1;return{key:`${y}-h${h+1}`,end:new Date(y,h*6+6,0)}}
+  if(c.every==='year')return{key:`${y}`,end:new Date(y,12,0)};
+  if(c.every==='once')return{key:'once',end:c.ends?day(c.ends):null};
+  const a=marks['month-'+c.card]?.month; // card anniversary month, 1 to 12
+  if(!a)return{key:`a${y}`,end:null};
+  const s=m+1>=a?y:y-1;return{key:`a${s}`,end:new Date(s+1,a-1,0)};
+}
+const amount=c=>c.december&&now().getMonth()===11?c.december:c.amount;
+const money=n=>n==null?'Free':'$'+(n%1?n.toFixed(2):n);
+const used=c=>marks[c.id]?.used===period(c).key;
+const hiddenC=c=>!!marks[c.id]?.hidden;
+const over=c=>{const e=period(c).end;return !!e&&daysTo(e)<0};
+const open=c=>c&&!used(c)&&!hiddenC(c)&&!over(c);
+const credit=id=>cat.credits.find(c=>c.id===id);
+
+// ---------- card art ----------
+const ART={platinum:'<rect width="317" height="200" fill="#e3e5e8"/><path d="M0 0H317L110 200H0Z" fill="#f3f4f5"/><rect x="9" y="9" width="299" height="182" rx="9" fill="none" stroke="#9da3ab" stroke-width="2"/><g fill="none" stroke="#a9afb7"><ellipse cx="225" cy="96" rx="52" ry="62"/><ellipse cx="225" cy="96" rx="42" ry="52"/></g><path d="M225 62a18 18 0 0 1 18 18c0 12-6 20-6 26 14 4 24 12 27 27q-18 19-39 19t-39-19c3-15 13-23 27-27 0-6-6-14-6-26a18 18 0 0 1 18-18Z" fill="#a9afb7"/>',
+sapphire:'<rect width="317" height="200" fill="#1656cc"/><path d="M0 200 190 0H317V70L190 200Z" fill="#0d3f9e"/><path d="M190 200 317 70V200Z" fill="#092f7a"/><path d="M0 0H190L95 100Z" fill="#2a6be2"/>',
+explorer:'<rect width="317" height="200" fill="#123a63"/><circle cx="262" cy="150" r="128" fill="#1c5790"/><g fill="none" stroke="#7fb2df" stroke-width="2"><circle cx="262" cy="150" r="128"/><ellipse cx="262" cy="150" rx="64" ry="128"/><path d="M134 150H390M150 90H374M262 22V278"/></g>'};
+const CHIP='<rect x="22" y="62" width="40" height="30" rx="5" fill="#d9c48a"/><path d="M22 72H36V82H22M62 72H48V82H62M36 62V92M48 62V92" fill="none" stroke="#9c874b"/>';
+const face=id=>{const d=el('div',{class:'plastic '+id,'aria-hidden':'true'});d.innerHTML=`<svg viewBox="0 0 317 200" preserveAspectRatio="xMidYMid slice">${ART[id]}${CHIP}</svg>`;d.append(el('b',{},cat.cards[id].name));return d};
+
+// ---------- answers ----------
+function rule(p){ // first unconditional step whose credit is still unused wins
+  const ok=p.steps.filter(s=>!s.credit||open(credit(s.credit)));
+  const main=ok.find(s=>!s.when)||ok[0];
+  return{main,alts:ok.filter(s=>s!==main&&(s.when?true:s.credit))};
+}
+const match=t=>{t=' '+t.toLowerCase().replace(/[^a-z0-9+]+/g,' ')+' ';let best=null,len=0;for(const p of cat.places)for(const w of p.words)if(t.includes(' '+w+' ')&&w.length>len){best=p;len=w.length}return best};
+function show(v){
+  view=v;const id=v.card;
+  $('band').className=id||'explorer';
+  $('face').replaceWith(Object.assign(face(id||'sapphire'),{id:'face'}));
+  $('face').style.visibility=id?'':'hidden';
+  $('asked').textContent=v.asked;
+  $('pick').textContent=v.title||(id?'Use '+cat.cards[id].name:'Here’s the answer');
+  $('why').textContent=v.why||'';
+  $('alts').replaceChildren(...(v.alts||[]).map(a=>el('li',{},el('b',{},(a.when||'Next')+': use '+cat.cards[a.card].name),a.why)));
+  $('tip').textContent=v.tip||'';$('tip').hidden=!v.tip;
+  $('src').replaceChildren(...(v.sources||[]).filter(s=>/^https?:\/\//.test(s.url)).slice(0,4).map(s=>el('a',{href:s.url},s.title||s.url)));
+  $('bars').replaceChildren();
+  if(v.x){const val=IDS.map(i=>v.x[i]*cat.value[i]),mx=Math.max(...val);
+    $('bars').append(el('p',{},'Points value on $100, before credits'),...IDS.map((i,k)=>{const b=el('i');b.style.width=val[k]/mx*100+'%';if(i!==id)b.style.opacity=.5;return el('div',{class:'bar'},el('span',{},cat.cards[i].name),b,el('span',{},v.x[i]?'$'+val[k].toFixed(2):'No'))}))}
+}
+function showPlace(p,asked){
+  const r=rule(p);
+  show({place:p.id,asked:asked||p.ask,card:r.main.card,why:r.main.why,alts:r.alts,tip:p.tip,x:p.x});
+  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===p.id));
+}
+function prompt(){
+  const u=c=>`${c.id}: ${open(c)?'available':'used up, expired or not wanted'}`;
+  return `You answer "which credit card should I use" questions inside a small app. The person holds exactly three cards: Amex Platinum (id platinum), Chase Sapphire Preferred (id sapphire), United Explorer (id explorer). Maximize points and credits.
+Today is ${now().toDateString()}.
+CARD DATA (authoritative, checked ${cat.checked}; prefer it over memory):
+${JSON.stringify({value_cents_per_point:cat.value,cards:cat.cards,credits:cat.credits,rules:cat.places.map(p=>({for:p.ask,points_per_dollar:p.x,steps:p.steps,tip:p.tip})),changes:cat.news})}
+CREDIT STATUS NOW (tracked by the person; enrollment is not known):
+${cat.credits.map(u).join('\n')}
+FORMAT: The first line is exactly "CARD: platinum", "CARD: sapphire", "CARD: explorer" or "CARD: none" (none only when no single card is the answer). Then a blank line, then the answer in plain text with no Markdown, under 70 words, casual and direct: why this card wins, and any condition that would change it. Never recommend a credit that is used up. If a credit needs enrollment, say so. If the data doesn't cover something, say you're not sure rather than guess. Use web search only when the answer depends on something missing from the data, such as what kind of merchant a store is; never put personal details in a search.`;
+}
+const parse=t=>{const m=t.match(/^\s*CARD:\s*(platinum|sapphire|explorer|none)\b[^\n]*\n?/i);return m?{card:m[1].toLowerCase()==='none'?null:m[1].toLowerCase(),why:t.slice(m[0].length).trim()}:{card:undefined,why:t.trim()}};
+const say=t=>{$('msg').textContent=t||'';$('msg').hidden=!t};
+const setBusy=b=>{busy=b;$('go').textContent=b?'Stop':'Ask'};
+async function ask(q){
+  say('');const local=match(q);
+  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed','false'));
+  const fallback=note=>{if(local)showPlace(local,q);else show({asked:q,card:'sapphire',why:'I couldn’t reach the chat, so here’s the safe default: Sapphire for dining, gas and travel, Platinum for flights.'});say(note)};
+  if(!sample)return fallback(local?'Chat isn’t available here, so this is the saved answer.':'Chat isn’t available in this view. Open the app in claude.ai while signed in.');
+  const ac=new AbortController();setBusy(ac);
+  if(local)showPlace(local,q);else show({asked:q,card:null,title:'Checking your cards',why:''});
+  say('Checking the details');
+  try{
+    let web=false;try{web=!!(await sample.limits()).webSearch}catch{}
+    const msgs=[...history.slice(-6),{role:'user',content:q}];
+    msgs[0]={role:'user',content:prompt()+'\n\nQUESTION: '+msgs[0].content};
+    const r=await sample(msgs,{signal:ac.signal,cache:false,...(web?{webSearch:true}:{})});
+    if(busy!==ac)return;
+    const a=parse(r.text);if(!a.why)throw{code:'empty'};
+    show({asked:q,card:a.card??null,why:a.why,sources:r.sources});
+    history.push({role:'user',content:q},{role:'assistant',content:r.text});history=history.slice(-6);
+    say(r.truncated?'That answer was cut short. Try a narrower question.':'');
+    $('q').placeholder='Ask a follow-up';
+  }catch(e){
+    if(busy!==ac)return;
+    if(ac.signal.aborted){if(!local)showPlace(cat.places[0]);say('Stopped.')}
+    else fallback(e?.code==='rate_limited'?'You’ve hit your Claude limit for now, so this is the saved answer.':e?.code==='not_granted'?'Chat needs your permission. This is the saved answer.':'Chat didn’t respond, so this is the saved answer. Try again in a moment.');
+  }finally{if(busy===ac)setBusy(null)}
+}
+
+// ---------- credits ----------
+function save(id,data){
+  marks={...marks,[id]:{...marks[id],...data}};paint();
+  const body=marks[id];
+  if(!db){say('This change is not saved. Open the app in claude.ai while signed in.');return}
+  saving=saving.then(()=>db.doc('marks/'+id).set(body)).catch(()=>say('That didn’t save. Check your connection and tap it again.'));
+}
+function row(c,full){
+  const p=period(c),d=p.end?daysTo(p.end):null,u=used(c),h=hiddenC(c),ex=over(c);
+  const when=ex?'Ended '+fmt(p.end):u?(c.every==='once'?'Done':'Used'+(p.end?', resets after '+fmt(p.end):' this card year')):d==null?'Each card year':d===0?'Last day today':d<=14?`${d} day${d>1?'s':''} left`:'Through '+fmt(p.end);
+  return el('li',{class:u||h||ex?'done':''},el('span',{class:'amt'},money(amount(c))),
+    el('div',{},el('strong',{},c.name),' ',el('span',{class:!u&&!ex&&d!=null&&d<=14?'soon small':'mute small'},when),el('p',{class:'mute small'},(full?'':cat.cards[c.card].name+'. ')+c.how+(c.enroll?' Enroll first.':''))),
+    ex?null:el('div',{class:'act'},h?null:el('button',{type:'button','aria-pressed':String(u),'aria-label':`${c.name} used`,onclick:()=>save(c.id,{used:u?null:p.key})},u?'Used':'Mark used'),el('button',{type:'button',class:'q','aria-label':(h?'Show ':'Hide ')+c.name,onclick:()=>save(c.id,{hidden:!h})},h?'Show again':'Hide')));
+}
+function paint(){
+  if(!cat)return;
+  const list=cat.credits.filter(c=>open(c)&&period(c).end&&daysTo(period(c).end)<=45).map((c,i)=>({c,i,e:+period(c).end})).sort((a,b)=>a.e-b.e||a.i-b.i).map(o=>o.c);
+  const wk=list.filter(c=>daysTo(period(c).end)<=14),sum=wk.reduce((s,c)=>s+(amount(c)||0),0);
+  $('left').textContent=sum?`Up to $${Math.round(sum).toLocaleString('en-US')} expires in the next two weeks`:'';
+  $('soon').replaceChildren(...(list.length?(showAll?list:list.slice(0,5)).map(c=>row(c)):[el('li',{style:'display:block'},'Nothing expires in the next 45 days.')]));
+  $('more').hidden=list.length<=5;$('more').textContent=showAll?'Show fewer':`Show all ${list.length}`;
+  const future=n=>daysTo(day(n.date))>=0;
+  const news=[...cat.news.filter(n=>n.kind==='Since'?daysTo(day(n.date))>-120:n.kind==='Starts'?daysTo(day(n.date))>-60:future(n))].sort((a,b)=>(b.kind!=='Since')-(a.kind!=='Since')||a.date.localeCompare(b.date));
+  $('news').replaceChildren(...news.map(n=>el('li',{},el('strong',{class:n.kind==='Ends'&&daysTo(day(n.date))<=14?'soon':''},(n.kind==='Starts'&&!future(n)?'Since':n.kind)+' '+fmt(day(n.date))),el('p',{},cat.cards[n.card].name+': '+n.text+' ',/^https:/.test(n.url||'')&&el('a',{href:n.url,class:'small mute'},'Source')))));
+  $('cards').replaceChildren(...IDS.map(id=>{const c=cat.cards[id],mo=marks['month-'+id]?.month||'';
+    return el('section',{},el('div',{class:'cardhead'},face(id),el('div',{},el('h2',{},c.name),el('p',{class:'mute'},`$${c.fee} a year. Earns ${c.points}. `,el('a',{href:c.url},'Card terms')))),
+      el('div',{class:'cols'},el('div',{},el('h3',{},'Where it earns'),el('dl',{class:'earn'},...c.earn.flatMap(([x,t])=>[el('dt',{},x),el('dd',{},t)]))),el('div',{},el('h3',{},'Perks and protection'),el('ul',{class:'perks'},...c.perks.map(p=>el('li',{},p))))),
+      el('h3',{},'Credits'),
+      id!=='platinum'&&el('label',{class:'small'},'Month you opened it ',el('select',{id:'month-'+id,onchange:e=>save('month-'+id,{month:+e.target.value||null})},el('option',{value:''},'Not set'),...MONTHS.map((m,i)=>el('option',{value:i+1,selected:i+1===mo},m)))),
+      el('ul',{class:'rows'},...cat.credits.filter(k=>k.card===id).map(k=>row(k,true))))}));
+  if(view?.place)showPlace(cat.places.find(p=>p.id===view.place),view.asked);
+}
+function route(){const b=location.hash==='#benefits';$('v-ask').hidden=b;$('v-benefits').hidden=!b;document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',(a.hash==='#benefits')===b))}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
+$('more').onclick=()=>{showAll=!showAll;paint()};
+$('form').onsubmit=e=>{e.preventDefault();if(busy){busy.abort();return}const q=$('q').value.trim();if(!q||!cat)return;$('q').value='';ask(q)};
+
+async function start(saved){
+  try{const r=await fetch('catalog.json');if(!r.ok)throw 0;cat=await r.json()}catch{$('pick').textContent='Card data didn’t load';$('why').textContent='Reload the page to try again.';return}
+  $('chips').replaceChildren(...cat.places.map(p=>el('button',{type:'button','data-id':p.id,'aria-pressed':'false',onclick:()=>{if(busy){const b=busy;setBusy(null);b.abort()}history=[];say('');$('q').placeholder='Where are you spending?';showPlace(p)}},p.label)));
+  $('foot').textContent=`Card terms last checked ${day(cat.checked).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}. ${cat.valueNote}`;
+  showPlace(cat.places[0]);
+  if(saved?.view){history=saved.history||[];saved.view.place?showPlace(cat.places.find(p=>p.id===saved.view.place)||cat.places[0],saved.view.asked):show(saved.view)}
+  if(saved?.q)$('q').value=saved.q;
+  paint();
+  claude?.use?.('sample').then(s=>{sample=s});
+  const d=await claude?.use?.('db');if(!d)return;
+  d.collection('marks').onSnapshot(s=>{const m={};s.docs.forEach(x=>m[x.id]=x.data());marks=m;db=d;paint()},()=>say('Your saved credits didn’t load. Reload to try again.'));
+}
+const claude=window.claude,hot=claude?.hot;
+hot?.snapshot?.(()=>({view,history,q:$('q').value}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
